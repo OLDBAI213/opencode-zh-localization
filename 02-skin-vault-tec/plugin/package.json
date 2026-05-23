@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "oc-plugin-vault-tec",
+  "version": "0.3.0",
+  "type": "module",
+  "oc-themes": [
+    "vault-tec.json"
+  ],
+  "scripts": {
+    "fmt": "oxfmt --write .",
+    "fmt:check": "oxfmt --check ."
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kommander/oc-plugin-vault-tec.git"
+  },
+  "exports": {
+    "./server": {
+      "import": "./server.ts",
+      "config": {
+        "enabled": true,
+        "mode": "append"
+      }
+    },
+    "./tui": {
+      "import": "./tui.tsx",
+      "config": {
+        "enabled": true,
+        "theme": "vault-tec",
+        "set_theme": true,
+        "scanlines": true,
+        "scanline_speed": 0.012,
+        "vignette": 0.75,
+        "sidebar": true,
+        "tips": true
+      }
+    }
+  },
+  "engines": {
+    "opencode": ">=1.14.48"
+  },
+  "devDependencies": {
+    "oxfmt": "0.41.0"
+  },
+  "peerDependencies": {
+    "@opencode-ai/plugin": "*",
+    "@opentui/core": "*",
+    "@opentui/solid": "*",
+    "solid-js": "*"
+  }
+}

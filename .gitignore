@@ -1,0 +1,34 @@
+# dependencies and caches
+node_modules/
+cache/
+tmp/
+tmp-*/
+dist/
+.turbo/
+.vite/
+
+# runtime binaries and generated bundles
+*.exe
+*.dll
+*.bin
+*.zip
+*.tar
+*.tgz
+
+# local secrets and private runtime state
+.env
+.env.*
+*.key
+*.pem
+*.secret
+*.token
+secrets/
+private/
+opencode.private.json
+opencode.local.json
+debug-config*.json
+
+# logs and editor noise
+*.log
+.DS_Store
+Thumbs.db

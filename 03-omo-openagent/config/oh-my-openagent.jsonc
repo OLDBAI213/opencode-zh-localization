@@ -1,0 +1,128 @@
+{
+  "$schema": "https://raw.githubusercontent.com/code-yeongyu/oh-my-openagent/dev/assets/oh-my-opencode.schema.json",
+  "i18n": {
+    "locale": "zh"
+  },
+  "agents": {
+    "sisyphus": {
+      "displayName": "主控调度员",
+      "model": "aiwano/gpt-5.5",
+      "variant": "medium",
+      "fallback_models": ["aiwano/gpt-5.4-mini"]
+    },
+    "hephaestus": {
+      "displayName": "深度执行员",
+      "model": "aiwano/gpt-5.5",
+      "mode": "subagent",
+      "variant": "medium",
+      "fallback_models": ["aiwano/gpt-5.4-mini"]
+    },
+    "prometheus": {
+      "displayName": "方案拆解员",
+      "model": "aiwano/gpt-5.5",
+      "mode": "subagent",
+      "variant": "high",
+      "fallback_models": ["aiwano/gpt-5.4-mini"]
+    },
+    "oracle": {
+      "displayName": "架构审查员",
+      "model": "aiwano/gpt-5.5",
+      "variant": "high",
+      "fallback_models": ["aiwano/gpt-5.4-mini"]
+    },
+    "momus": {
+      "displayName": "方案挑错员",
+      "model": "aiwano/gpt-5.5",
+      "variant": "high",
+      "fallback_models": ["aiwano/gpt-5.4-mini"]
+    },
+    "metis": {
+      "displayName": "方案顾问",
+      "model": "aiwano/gpt-5.5",
+      "variant": "medium",
+      "fallback_models": ["aiwano/gpt-5.4-mini"]
+    },
+    "atlas": {
+      "displayName": "计划执行员",
+      "model": "aiwano/gpt-5.5",
+      "mode": "subagent",
+      "variant": "medium",
+      "fallback_models": ["aiwano/gpt-5.4-mini"]
+    },
+    "sisyphus-junior": {
+      "displayName": "快速执行员",
+      "model": "aiwano/gpt-5.4-mini",
+      "fallback_models": ["aiwano/gpt-5.4"]
+    },
+    "explore": {
+      "displayName": "代码侦查员",
+      "model": "aiwano/gpt-5.4-mini",
+      "fallback_models": ["aiwano/gpt-5.4-nano"]
+    },
+    "librarian": {
+      "displayName": "资料检索员",
+      "model": "aiwano/gpt-5.4-mini",
+      "fallback_models": ["aiwano/gpt-5.4-nano"]
+    },
+    "multimodal-looker": {
+      "displayName": "图片识别员",
+      "model": "aiwano/gpt-5.5",
+      "variant": "medium",
+      "fallback_models": ["aiwano/gpt-5.4-mini"]
+    }
+  },
+  "categories": {
+    "quick": {
+      "model": "aiwano/gpt-5.4-mini"
+    },
+    "deep": {
+      "model": "aiwano/gpt-5.5",
+      "variant": "medium"
+    },
+    "ultrabrain": {
+      "model": "aiwano/gpt-5.5",
+      "variant": "xhigh"
+    },
+    "unspecified-low": {
+      "model": "aiwano/gpt-5.4-mini"
+    },
+    "unspecified-high": {
+      "model": "aiwano/gpt-5.5",
+      "variant": "high"
+    },
+    "writing": {
+      "model": "aiwano/gpt-5.4-mini"
+    },
+    "visual-engineering": {
+      "model": "aiwano/gpt-5.5",
+      "variant": "high"
+    },
+    "artistry": {
+      "model": "aiwano/gpt-5.5",
+      "variant": "high"
+    }
+  },
+  "background_task": {
+    "defaultConcurrency": 3,
+    "providerConcurrency": {
+      "aiwano": 2
+    },
+    "modelConcurrency": {
+      "aiwano/gpt-5.5": 2,
+      "aiwano/gpt-5.4-mini": 3
+    }
+  },
+  "sisyphus_agent": {
+    "disabled": false,
+    "default_builder_enabled": false,
+    "planner_enabled": true,
+    "replace_plan": true
+  },
+  "experimental": {
+    "aggressive_truncation": true,
+    "task_system": true
+  },
+  "tmux": {
+    "enabled": false
+  }
+}

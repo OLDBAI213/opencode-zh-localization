@@ -1,0 +1,20 @@
+{
+  "theme": "vault-tec",
+  "plugin": [
+    "oh-my-openagent/tui",
+    [
+      "E:/AI/opencode/localization/plugins/oc-plugin-vault-tec-zh",
+      {
+        "enabled": true,
+        "theme": "vault-tec",
+        "set_theme": true,
+        "scanlines": true,
+        "scanline_speed": 0.012,
+        "vignette": 0.75,
+        "sidebar": true,
+        "tips": true
+      }
+    ],
+    "@slkiser/opencode-quota"
+  ]
+}
