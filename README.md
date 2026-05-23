@@ -5,16 +5,16 @@
 ## 当前状态
 
 - 本体汉化：已把命令行、TUI 智能体显示、运行页脚、对话区智能体名称改成中文职责名。
-- 皮肤汉化：已保留并整理 `vault-tec` 皮肤插件和主题配置。
+- 皮肤汉化：已整理为老白工作台皮肤，内部主题名暂时保留 `vault-tec` 以兼容加载。
 - OMO 汉化：已整理 `oh-my-openagent` 的中文智能体职责名、命令入口和本地协作说明。
-- 现用命令：在命令行输入 `opencode`，应打开当前汉化后的 OpenCode，并使用 `vault-tec` 皮肤。
+- 现用命令：在命令行输入 `opencode`，应打开当前汉化后的 OpenCode，并使用老白工作台皮肤。
 
 ## 目录分工
 
 | 目录 | 用途 |
 | --- | --- |
 | `01-core-opencode/` | OpenCode 本体汉化：源码改动、入口 wrapper、基础配置 |
-| `02-skin-vault-tec/` | Vault-Tec 皮肤汉化：插件、主题、TUI 加载配置 |
+| `02-skin-oldbai-workbench/` | 老白工作台皮肤：插件、主题、TUI 加载配置 |
 | `03-omo-openagent/` | OMO / oh-my-openagent 汉化：智能体职责名、命令、协作规则 |
 | `tools/` | 本机检查和修复脚本 |
 | `docs/` | 状态、映射、原项目工作说明 |
@@ -37,4 +37,3 @@
 - 不放缓存、依赖、构建产物：`node_modules/`、`dist/`、`cache/`、`tmp/`
 - 不放密钥、token、个人认证文件
 - 不放正在运行窗口锁住的旧 runtime
-

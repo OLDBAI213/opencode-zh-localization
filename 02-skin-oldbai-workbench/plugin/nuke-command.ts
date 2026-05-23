@@ -523,11 +523,11 @@ export const createNukeCommand = (api: Api) => {
 
   return {
     command: {
-      name: "vault-tec.nuke",
-      title: "核爆特效",
+      name: "oldbai.screen-test",
+      title: "屏幕测试特效",
       category: "插件",
       namespace: "palette",
-      slashName: "nuke",
+      slashName: "screen-test",
       run() {
         run()
       },

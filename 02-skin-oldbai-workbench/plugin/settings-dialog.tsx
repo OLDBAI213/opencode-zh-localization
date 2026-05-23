@@ -34,7 +34,7 @@ type SettingRow = {
 const rows: SettingRow[] = [
   {
     key: "set",
-    title: "应用 Vault-Tec 主题",
+    title: "应用老白工作台主题",
     description: "启用后自动应用已配置主题",
     category: "视觉",
     kind: "toggle",
@@ -69,14 +69,14 @@ const rows: SettingRow[] = [
   },
   {
     key: "sidebar",
-    title: "Vault 侧边栏",
+    title: "老白侧边栏",
     description: "显示辅助插画和监控卡片",
     category: "布局",
     kind: "toggle",
   },
   {
     key: "tips",
-    title: "Vault 提示",
+    title: "老白提示",
     description: "显示主页自定义提示",
     category: "主页",
     kind: "toggle",
@@ -154,7 +154,7 @@ export const SettingsDialog = (props: {
   return (
     <box flexDirection="column">
       <DialogSelect
-        title="Vault-Tec 设置"
+        title="老白工作台设置"
         placeholder="筛选设置"
         options={options()}
         current={cur()}

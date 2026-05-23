@@ -42,19 +42,10 @@ const toNumber = (value: unknown): number => {
   return Number.isFinite(value) ? value : 0
 }
 
-const logContext = (...args: unknown[]) => {
-  console.log("[PIPBOY][CTX]", ...args)
-}
-
 export const PipBoyContext = (props: { theme: TuiThemeCurrent; api: Api; sessionId: string }) => {
   const [barWidth, setBarWidth] = createSignal(12)
   const data = createMemo(() => {
     const messages = props.api.state.session.messages(props.sessionId)
-
-    logContext("recompute:start", {
-      sessionId: props.sessionId,
-      messageCount: messages.length,
-    })
 
     let totalInput = 0
     let totalOutput = 0
@@ -81,17 +72,6 @@ export const PipBoyContext = (props: { theme: TuiThemeCurrent; api: Api; session
       totalOutput = toNumber(lastMsg.tokens.output)
       totalCacheRead = toNumber(lastMsg.tokens.cache?.read)
       totalCost = toNumber(lastMsg.cost)
-
-      logContext("latestMessage", {
-        id: lastMsg.id,
-        providerID: lastMsg.providerID,
-        modelID: lastMsg.modelID,
-        tokens: lastMsg.tokens,
-        totalInput,
-        totalOutput,
-        totalCacheRead,
-        totalCost,
-      })
     }
 
     let contextLimit = 0
@@ -102,12 +82,6 @@ export const PipBoyContext = (props: { theme: TuiThemeCurrent; api: Api; session
       if (model) {
         contextLimit = model.limit.context
         outputLimit = model.limit.output
-        logContext("provider:exact", {
-          providerID: provider.id,
-          modelID: lastModelID,
-          contextLimit,
-          outputLimit,
-        })
         break
       }
     }
@@ -118,12 +92,6 @@ export const PipBoyContext = (props: { theme: TuiThemeCurrent; api: Api; session
         if (model) {
           contextLimit = model.limit.context
           outputLimit = model.limit.output
-          logContext("provider:scan", {
-            providerID: provider.id,
-            modelID: lastModelID,
-            contextLimit,
-            outputLimit,
-          })
           break
         }
       }
@@ -132,21 +100,6 @@ export const PipBoyContext = (props: { theme: TuiThemeCurrent; api: Api; session
     const contextRatio = contextLimit > 0 ? Math.min(1, totalInput / contextLimit) : 0
     const outputRatio = outputLimit > 0 ? Math.min(1, totalOutput / outputLimit) : 0
     const cacheRatio = totalInput > 0 ? Math.min(1, totalCacheRead / totalInput) : 0
-
-    logContext("recompute:summary", {
-      totalInput,
-      totalOutput,
-      totalCacheRead,
-      totalCost,
-      contextLimit,
-      outputLimit,
-      contextRatio,
-      outputRatio,
-      cacheRatio,
-      lastModelID,
-      lastProviderID,
-      hasData: totalInput > 0 || totalOutput > 0,
-    })
 
     return {
       totalInput,
@@ -190,7 +143,7 @@ export const PipBoyContext = (props: { theme: TuiThemeCurrent; api: Api; session
         flexDirection="column"
       >
         <text fg={props.theme.primary}>
-          <b>PIP-BOY 3000 MKIV</b>
+          <b>老白上下文监控</b>
         </text>
         <Show when={data().contextLimit > 0}>
           <text>

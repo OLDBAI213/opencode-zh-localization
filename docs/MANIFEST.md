@@ -18,9 +18,9 @@
 
 | 仓库路径 | 来源 |
 | --- | --- |
-| `02-skin-vault-tec/plugin/` | `E:\AI\opencode\localization\plugins\oc-plugin-vault-tec-zh\` |
-| `02-skin-vault-tec/config/tui.json` | `E:\AI\opencode\config\tui.json` |
-| `02-skin-vault-tec/themes/vault-tec.json` | `E:\AI\opencode\config\themes\vault-tec.json` |
+| `02-skin-oldbai-workbench/plugin/` | `E:\AI\opencode\localization\plugins\oc-plugin-vault-tec-zh\` |
+| `02-skin-oldbai-workbench/config/tui.json` | `E:\AI\opencode\config\tui.json` |
+| `02-skin-oldbai-workbench/themes/vault-tec.json` | `E:\AI\opencode\config\themes\vault-tec.json` |
 
 ## OMO 汉化
 
@@ -30,4 +30,3 @@
 | `03-omo-openagent/agents/` | `E:\AI\opencode\config\agents\` |
 | `03-omo-openagent/commands/` | `E:\AI\opencode\config\commands\` |
 | `03-omo-openagent/docs/` | `E:\AI\opencode\memory\oldbai\` |
-
