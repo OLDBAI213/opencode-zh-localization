@@ -1,6 +1,6 @@
 # OpenCode 老白工作台中文皮肤插件
 
-这是本地维护的 OpenCode 终端皮肤插件。内部主题名暂时沿用 `vault-tec` 保持兼容，用户可见文案改成老白本机工作台：绿色终端风格、中文提示、E 盘优先、本体/皮肤/OMO 分区提醒。
+这是本地维护的 OpenCode 终端皮肤插件。内部主题名暂时沿用 `vault-tec` 保持兼容，插件目录和用户可见文案使用老白本机工作台：绿色终端风格、中文提示、E 盘优先、本体/皮肤/OMO 分区提醒。
 
 ## 使用方式
 
@@ -10,7 +10,7 @@
 {
   "plugin": [
     [
-      "E:/AI/opencode/localization/plugins/oc-plugin-vault-tec-zh",
+      "E:/AI/opencode/localization/plugins/oc-plugin-oldbai-workbench",
       {
         "enabled": true,
         "theme": "vault-tec",

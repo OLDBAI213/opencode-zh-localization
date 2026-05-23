@@ -3,7 +3,7 @@
   "plugin": [
     "oh-my-openagent/tui",
     [
-      "E:/AI/opencode/localization/plugins/oc-plugin-vault-tec-zh",
+      "E:/AI/opencode/localization/plugins/oc-plugin-oldbai-workbench",
       {
         "enabled": true,
         "theme": "vault-tec",

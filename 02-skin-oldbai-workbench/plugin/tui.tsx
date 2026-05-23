@@ -2,7 +2,7 @@
 /** @jsxImportSource @opentui/solid */
 import { TargetChannel, VignetteEffect } from "@opentui/core"
 import type { TuiPlugin, TuiPluginApi, TuiPluginModule, TuiSlotPlugin, TuiThemeCurrent } from "@opencode-ai/plugin/tui"
-import { Show, createSignal } from "solid-js"
+import { Show, createMemo, createSignal } from "solid-js"
 import {
   SettingsDialog,
   createSettingKey,
@@ -12,7 +12,7 @@ import {
   type SettingsState,
   type ToggleField,
 } from "./settings-dialog"
-import { PipBoyContext } from "./context"
+import { OldbaiContextPanel } from "./context"
 import { createNukeCommand } from "./nuke-command"
 import { Side } from "./side"
 import { Tips } from "./tips"
@@ -102,7 +102,7 @@ const Home = (props: { theme: TuiThemeCurrent }) => {
   )
 }
 
-const vaultPrompts = {
+const oldbaiPrompts = {
   normal: [
     "检查 OpenCode 汉化入口是否仍然生效",
     "整理今天的修改并生成验收清单",
@@ -161,8 +161,8 @@ const slot = (api: Api, value: () => Cfg): TuiSlotPlugin[] => {
                 </box>
               }
               placeholders={{
-                normal: vaultPrompts.normal,
-                shell: vaultPrompts.shell,
+                normal: oldbaiPrompts.normal,
+                shell: oldbaiPrompts.shell,
               }}
             />
           )
@@ -201,7 +201,7 @@ const slot = (api: Api, value: () => Cfg): TuiSlotPlugin[] => {
         sidebar_content(ctx, input) {
           return (
             <Show when={value().sidebar}>
-              <PipBoyContext theme={ctx.theme.current} api={api} sessionId={input.session_id} />
+              <OldbaiContextPanel theme={ctx.theme.current} api={api} sessionId={input.session_id} />
             </Show>
           )
         },

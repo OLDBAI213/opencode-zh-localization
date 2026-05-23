@@ -55,7 +55,7 @@
       "fallback_models": ["aiwano/gpt-5.4"]
     },
     "explore": {
-      "displayName": "代码侦查员",
+      "displayName": "快速搜代码员",
       "model": "aiwano/gpt-5.4-mini",
       "fallback_models": ["aiwano/gpt-5.4-nano"]
     },

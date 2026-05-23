@@ -5,7 +5,7 @@
 ## 当前状态
 
 - 本体汉化：已把命令行、TUI 智能体显示、运行页脚、对话区智能体名称改成中文职责名。
-- 皮肤汉化：已整理为老白工作台皮肤，内部主题名暂时保留 `vault-tec` 以兼容加载。
+- 皮肤汉化：已整理为老白工作台皮肤，插件目录改为老白命名，内部主题名暂时保留 `vault-tec` 以兼容加载。
 - OMO 汉化：已整理 `oh-my-openagent` 的中文智能体职责名、命令入口和本地协作说明。
 - 现用命令：在命令行输入 `opencode`，应打开当前汉化后的 OpenCode，并使用老白工作台皮肤。
 
@@ -26,10 +26,11 @@
 - 命令入口：`E:\AI\npm-global\opencode.ps1`、`E:\AI\npm-global\opencode.cmd`、`E:\AI\npm-global\opencode`
 - 活跃配置：`C:\Users\Administrator\.config\opencode`
 - E 盘整理配置：`E:\AI\opencode\config`
+- 活跃皮肤：`E:\AI\opencode\localization\plugins\oc-plugin-oldbai-workbench`
 
 ## 已知阻塞
 
-本地化本身已通过检查；真实模型调用目前卡在凭证，表现为能进入 `主控调度员 · gpt-5.5`，但模型请求返回 `Invalid token`。这里没有复制任何密钥，也不会在仓库里保存密钥。
+本地化本身已通过检查；真实模型调用目前卡在凭证，表现为能进入 `主控调度员 · gpt-5.5`，但模型请求返回 `Invalid token`。复查还发现活跃配置里仍有明文凭证形态，未写入本仓库，后续需要确认后迁移到环境变量并轮换。
 
 ## 不放进仓库的内容
 

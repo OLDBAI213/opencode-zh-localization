@@ -42,7 +42,7 @@ const toNumber = (value: unknown): number => {
   return Number.isFinite(value) ? value : 0
 }
 
-export const PipBoyContext = (props: { theme: TuiThemeCurrent; api: Api; sessionId: string }) => {
+export const OldbaiContextPanel = (props: { theme: TuiThemeCurrent; api: Api; sessionId: string }) => {
   const [barWidth, setBarWidth] = createSignal(12)
   const data = createMemo(() => {
     const messages = props.api.state.session.messages(props.sessionId)
@@ -58,7 +58,7 @@ export const PipBoyContext = (props: { theme: TuiThemeCurrent; api: Api; session
     for (const [idx, msg] of messages.entries()) {
       if (msg.role !== "assistant") continue
 
-      // Track the latest valid message for model info and cumulative totals
+      // 只读取最新有效消息，避免侧边栏显示过期模型和费用。
       if (msg.providerID && msg.modelID && (msg.tokens.input > 0 || msg.tokens.output > 0)) {
         lastMsg = msg
         lastModelID = msg.modelID
@@ -66,7 +66,7 @@ export const PipBoyContext = (props: { theme: TuiThemeCurrent; api: Api; session
       }
     }
 
-    // Use cumulative totals from the latest message (includes full context window)
+    // OpenCode 的最新消息里带有累计上下文窗口用量。
     if (lastMsg) {
       totalInput = toNumber(lastMsg.tokens.total) || toNumber(lastMsg.tokens.input)
       totalOutput = toNumber(lastMsg.tokens.output)

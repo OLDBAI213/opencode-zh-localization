@@ -15,7 +15,7 @@ $WrapperPath = Join-Path $GlobalRoot "opencode.ps1"
 $LocalizedExe = "E:\AI\opencode\localization\runtime\opencode-current.exe"
 $LegacyLocalizedExe = "E:\AI\opencode\localization\runtime\opencode.exe"
 $ActiveTuiConfig = "C:\Users\Administrator\.config\opencode\tui.json"
-$SkinPluginPath = "E:\AI\opencode\localization\plugins\oc-plugin-vault-tec-zh"
+$SkinPluginPath = "E:\AI\opencode\localization\plugins\oc-plugin-oldbai-workbench"
 $RealExeBaseline = Join-Path $GlobalRoot "node_modules\opencode-ai\node_modules\opencode-windows-x64-baseline\bin\opencode.exe"
 $RealExeModern = Join-Path $GlobalRoot "node_modules\opencode-ai\node_modules\opencode-windows-x64\bin\opencode.exe"
 $PlaceholderExe = Join-Path $GlobalRoot "node_modules\opencode-ai\bin\opencode.exe"
@@ -67,7 +67,7 @@ if (Test-Path -LiteralPath $ActiveTuiConfig) {
     $tuiConfig = Get-Content -LiteralPath $ActiveTuiConfig -Raw | ConvertFrom-Json
     $tuiPluginsText = ($tuiConfig.plugin | ConvertTo-Json -Depth 8 -Compress)
     Add-Check "skin internal theme configured" ($tuiConfig.theme -eq "vault-tec") "internal theme: $($tuiConfig.theme)"
-    Add-Check "skin plugin path configured" ($tuiPluginsText -match "E:/AI/opencode/localization/plugins/oc-plugin-vault-tec-zh") "oldbai workbench plugin"
+    Add-Check "skin plugin path configured" ($tuiPluginsText -match "E:/AI/opencode/localization/plugins/oc-plugin-oldbai-workbench") "oldbai workbench plugin"
   } catch {
     Add-Check "tui config parses" $false $_.Exception.Message
   }
@@ -77,9 +77,26 @@ Add-Check "skin plugin exists" (Test-Path -LiteralPath $SkinPluginPath) $SkinPlu
 if (Test-Path -LiteralPath $SkinPluginPath) {
   $skinFiles = @("tui.tsx", "tips.tsx", "settings-dialog.tsx", "context.tsx", "server.ts", "prompt.txt", "README.md") | ForEach-Object { Join-Path $SkinPluginPath $_ }
   $skinText = ($skinFiles | Where-Object { Test-Path -LiteralPath $_ } | ForEach-Object { Get-Content -LiteralPath $_ -Raw }) -join "`n"
+  $legacyContextPrefix = "PIP" + "BOY"
+  $foreignSkinLabels = @(
+    "Vault" + "-Tec",
+    $legacyContextPrefix,
+    "PIP" + "-BOY",
+    "Pip" + "Boy",
+    "Vault 提示",
+    "Vault 侧边栏",
+    "VT-OS",
+    "VAULT-TEC",
+    "核爆",
+    "Overseer",
+    "Pip-Boy",
+    "RobCo",
+    "V\.A\.T\.S",
+    "Vault 101"
+  ) -join "|"
   Add-Check "skin visible brand is oldbai" ($skinText -match "老白 AI 工作台" -and $skinText -match "老白工作台设置" -and $skinText -match "老白提示") "老白工作台"
-  Add-Check "skin debug logs removed" ($skinText -notmatch "console\.(log|warn|error)|\[PIPBOY\]") "no terminal debug spam"
-  Add-Check "skin foreign visible labels removed" ($skinText -cnotmatch "Vault-Tec|PIP-BOY|Vault 提示|Vault 侧边栏|VT-OS|VAULT-TEC|核爆|Overseer|Pip-Boy|RobCo|V\.A\.T\.S|Vault 101") "internal theme name may still be vault-tec"
+  Add-Check "skin debug logs removed" ($skinText -notmatch "console\.(log|warn|error)|\[$legacyContextPrefix\]") "no terminal debug spam"
+  Add-Check "skin foreign visible labels removed" ($skinText -cnotmatch $foreignSkinLabels) "internal theme name may still be vault-tec"
 }
 
 $version = ""

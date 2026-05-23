@@ -1,6 +1,6 @@
 {
   "$schema": "https://json.schemastore.org/package.json",
-  "name": "oc-plugin-vault-tec",
+  "name": "oc-plugin-oldbai-workbench",
   "version": "0.3.0",
   "type": "module",
   "oc-themes": [
@@ -9,10 +9,6 @@
   "scripts": {
     "fmt": "oxfmt --write .",
     "fmt:check": "oxfmt --check ."
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/kommander/oc-plugin-vault-tec.git"
   },
   "exports": {
     "./server": {
